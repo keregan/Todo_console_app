@@ -14,9 +14,9 @@ namespace Todo_console_app
             Console.WriteLine("Показать список — 3");
             Console.WriteLine("Сохранить список в файл — 4");
 
-            Start_programm(tasks);
+            //Start_programm(tasks);
 
-            while (true)
+            while (true)    
             {
                 string? option = Console.ReadLine();
 
@@ -103,12 +103,14 @@ namespace Todo_console_app
 
         static void Start_programm(List<string> tasks)
         {
-
+            //File.AppendAllLines(File_with_tasks.txt, tasks.ToArray());
+            //File.OpenWrite(File_with_tasks.txt);
         }
 
         static void Save_programm(List<string> tasks)
         {
-
+            File.Create("File_with_tasks.txt");
+            File.WriteAllLines("File_with_tasks.txt", tasks.ToArray());
         }
     }
 }
