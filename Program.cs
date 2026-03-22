@@ -13,7 +13,7 @@ namespace Todo_console_app
             Console.WriteLine("Удалить слово из списка — 2");
             Console.WriteLine("Показать список — 3");
             Console.WriteLine("Сохранить список в файл — 4");
-
+            
             //Start_programm(tasks);
 
             while (true)    
@@ -109,8 +109,7 @@ namespace Todo_console_app
 
         static void Save_programm(List<string> tasks)
         {
-            File.Create("File_with_tasks.txt");
-            File.WriteAllLines("File_with_tasks.txt", tasks.ToArray());
-        }
+            File.WriteAllLines("File_with_tasks.txt", tasks);
+        }ы
     }
 }
