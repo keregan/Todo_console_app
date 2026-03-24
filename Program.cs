@@ -37,7 +37,7 @@ namespace Todo_console_app
                         Save_programm(tasks);
                         break;
                     default:
-                        Console.WriteLine("Введите 0, 1, 2 или 3");
+                        Console.WriteLine("Введите 0, 1, 2, 3 или 4");
                         break;
                 }
             }
@@ -103,12 +103,13 @@ namespace Todo_console_app
 
         static void Start_programm(List<string> tasks)
         {
-            //string read_all_lines = File.ReadAllText("File_with_tasks.txt");
-            //Console.WriteLine(read_all_lines);
-            string[] read_all_lines = File.ReadAllLines("File_with_tasks.txt");
-            for (int i = 0; i < read_all_lines.Length; i++)
+            if (File.Exists("File_with_tasks.txt"))
             {
-                tasks.Add(read_all_lines[i]);
+                string[] read_all_lines = File.ReadAllLines("File_with_tasks.txt");
+                for (int i = 0; i < read_all_lines.Length; i++)
+                {
+                    tasks.Add(read_all_lines[i]);
+                }
             }
         }
 
